@@ -81,12 +81,18 @@ def input_marks():
         return marks
     for _ in range(n):
         name = input("Enter student name: ").strip()
-        try:
-            mark = float(input(f"Enter marks for {name}: ").strip())
-        except ValueError:
-            print("Invalid mark. Setting mark to 0 for this student.")
-            mark = 0.0
-        marks[name] = mark
+        while True:
+            try:
+                mark = float(input(f"Enter marks for {name}: ").strip())
+                if mark > 100:
+                    print("Invalid marks.")
+                    continue
+                else:
+                    marks[name] = mark
+                    break
+            except ValueError:
+                print("Invalid mark. Setting mark to 0 for this student.")
+                mark = 0.0
     return marks
 
 def load_from_csv(filename):
